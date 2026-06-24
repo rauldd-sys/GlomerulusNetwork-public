@@ -1,0 +1,58 @@
+[
+ {
+  "label": "POD_driven_anywhere",
+  "cell": "POD",
+  "axis": "highest driven-pass (anywhere)",
+  "dir": "/projects/mending/Raul/Sweep_Podocyte/signfix_matrix/pod_uqcombat_spearman_perexp_FDR001_BINraw/GPR124_OE+LATS2_OE+RARRES1_OE+VASN_KD_STRING0.5_bin0.02_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "POD_carried",
+  "cell": "POD",
+  "axis": "previously selected (figure rep, bin0.02)",
+  "dir": "/projects/mending/Raul/Sweep_Podocyte/signfix_matrix/pod_combatseq_spearman_perexp_FDR005_BINcombatseq/GPR124_OE+LATS2_OE+RARRES1_OE+VASN_KD_STRING0.5_bin0.02_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "POD_V_path",
+  "cell": "POD",
+  "axis": "highest directed-path (pipeline)",
+  "dir": "/projects/mending/Raul/Sweep_Podocyte/signfix_matrix/pod_uqcombat_pearson_pooled_FDR005_BINuq/GPR124_OE+LATS2_OE+RARRES1_OE+VASN_KD_STRING0.5_bin0.045_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "POD_lenient",
+  "cell": "POD",
+  "axis": "highest lenient (pipeline)",
+  "dir": "/projects/mending/Raul/Sweep_Podocyte/signfix_matrix/pod_uqcombat_spearman_perexp_FDR005_BINuq/GPR124_OE+LATS2_OE+RARRES1_OE+VASN_KD_STRING0.5_bin0.02_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "PEC_V_driven",
+  "cell": "PEC",
+  "axis": "highest driven-pass + directed-path",
+  "dir": "/projects/mending/Raul/Sweep_PEC/signfix_matrix/pec_uqcombat_pearson_pooled_FDR005_BINuq/PEC_EGFR_OE+PEC_TGFB1_OE_STRING0.5_bin0.01_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "PEC_carried",
+  "cell": "PEC",
+  "axis": "previously selected",
+  "dir": "/projects/mending/Raul/Sweep_PEC/signfix_matrix/pec_raw_spearman_perexp_FDR005_BINraw/PEC_EGFR_OE+PEC_TGFB1_OE_STRING0.5_bin0.015_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "PEC_lenient",
+  "cell": "PEC",
+  "axis": "highest lenient (pipeline)",
+  "dir": "/projects/mending/Raul/Sweep_PEC/signfix_matrix/pec_combatseq_spearman_perexp_FDR005_BINcombatseq/PEC_EGFR_OE+PEC_TGFB1_OE_STRING0.5_bin0.045_maxcl3_seed123456",
+  "zip": true
+ },
+ {
+  "label": "PEC_standout",
+  "cell": "PEC",
+  "axis": "cleanest (6/6 specific, 0 nil)",
+  "dir": "/projects/mending/Raul/Sweep_PEC/signfix_matrix/pec_raw_spearman_perexp_FDR005_BINraw/PEC_EGFR_OE+PEC_TGFB1_OE_STRING0.5_bin0.01_maxcl3_seed123456",
+  "zip": true
+ }
+]

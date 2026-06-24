@@ -1,0 +1,24 @@
+{
+  "engine": "maboss",
+  "bnet": "/projects/mending/Raul/Sweep_PEC/signfix_matrix/pec_combatseqlog2_pearson_perexp_FDR001_BINcombatseq/PEC_EGFR_OE+PEC_TGFB1_OE_STRING0.5_bin0.06_maxcl3_seed123456/validation/_folded/full_folded.bnet",
+  "validation": "/projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv",
+  "n_genes": 412,
+  "n_experiments": 17,
+  "exp_pass": 5,
+  "exp_pass_strict": 5,
+  "exp_total": 14,
+  "exp_accuracy": 0.35714285714285715,
+  "exp_accuracy_strict": 0.35714285714285715,
+  "gene_correct": 23,
+  "gene_total": 39,
+  "gene_accuracy": 0.5897435897435898,
+  "n_skipped": 3,
+  "sample_count": 5000,
+  "max_time": 50,
+  "seed": 123456,
+  "genes_not_in_network": [
+    "IL1B",
+    "MIR193A",
+    "TCF21"
+  ]
+}

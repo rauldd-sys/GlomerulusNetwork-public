@@ -1,0 +1,33 @@
+% Pseudocode figure for prebinarize_experiments.py + NORDic binarize_experiments + collapse_signature
+% Requires: \usepackage{algorithm} \usepackage{algpseudocode} \usepackage{amssymb}
+\begin{algorithm}[t]
+\caption{\textsc{BinarizeExperiment} --- per-experiment min--max binarization of raw
+counts into $\{0,1,\ast\}$ with strict-majority replicate collapse.}
+\label{alg:binarize}
+\begin{algorithmic}[1]
+\Require One experiment's raw counts $X$ (genes $\times$ samples), split into controls
+         $C$ and treated $T$; band threshold $\zeta\in[0,\tfrac12]$; minimum determinate
+         replicates $m$ (default $2$).
+\Ensure  Initial state $s_{\mathrm{init}}$ and perturbed state $s_{\mathrm{cond}}$, each
+         gene in $\{0,1,\ast\}$ ($\ast=$ undetermined / \textsc{nan}).
+\Statex
+\State $X \gets \textsc{QuantileNormalize}(X)$ \Comment{equalize sample distributions (rank-based)}
+\ForAll{gene $g$} \Comment{per-gene min--max across this experiment's samples}
+    \State $\mathit{lo} \gets \min_{s} X[g,s]$; \quad $\mathit{hi} \gets \max_{s} X[g,s]$
+    \For{each sample $s$} \State $X[g,s] \gets (X[g,s]-\mathit{lo})/(\mathit{hi}-\mathit{lo})$ \Comment{$\mathit{hi}{=}\mathit{lo}$ (flat / all-zero gene) $\Rightarrow \ast$} \EndFor
+\EndFor
+\ForAll{cell $(g,s)$} \Comment{determinacy band (strict)}
+    \State $B[g,s] \gets 0$ \textbf{if} $X[g,s]<\zeta$; \quad $1$ \textbf{if} $X[g,s]>1-\zeta$; \quad $\ast$ \textbf{if} $\zeta\le X[g,s]\le 1-\zeta$
+\EndFor
+\State $s_{\mathrm{init}} \gets \textsc{Collapse}(B,C)$; \quad $s_{\mathrm{cond}} \gets \textsc{Collapse}(B,T)$ \Comment{replicates $\to$ one call per gene}
+\State \Return $(s_{\mathrm{init}}, s_{\mathrm{cond}})$
+\Statex
+\Procedure{Collapse}{$B,\ \mathit{cols}$} \Comment{strict majority among determinate replicates}
+    \ForAll{gene $g$}
+        \State $d \gets |\{c\in\mathit{cols} : B[g,c]\ne\ast\}|$; \quad $\mu \gets \operatorname{mean}\{B[g,c] : B[g,c]\ne\ast\}$
+        \State $\mathit{out}[g] \gets 1$ \textbf{if} $d\ge m \wedge \mu>0.5$; \quad $0$ \textbf{if} $d\ge m \wedge \mu<0.5$; \quad $\ast$ otherwise \Comment{tie / too few $\Rightarrow$ undetermined}
+    \EndFor
+    \State \Return $\mathit{out}$
+\EndProcedure
+\end{algorithmic}
+\end{algorithm}

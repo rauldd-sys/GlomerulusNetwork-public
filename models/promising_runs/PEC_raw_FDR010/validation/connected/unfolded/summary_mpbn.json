@@ -1,0 +1,32 @@
+{
+  "engine": "mpbn",
+  "bnet": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_raw_FDR010/solution_connected.bnet",
+  "validation": "/projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv",
+  "n_genes": 1267,
+  "n_experiments": 17,
+  "exp_pass": 2,
+  "exp_pass_strict": 2,
+  "exp_total": 13,
+  "exp_accuracy": 0.15384615384615385,
+  "exp_accuracy_strict": 0.15384615384615385,
+  "gene_correct": 19,
+  "gene_total": 32,
+  "gene_accuracy": 0.59375,
+  "n_skipped": 4,
+  "sample_count": 400,
+  "max_time": 50,
+  "seed": 123456,
+  "genes_not_in_network": [
+    "IL1B",
+    "ITGA10",
+    "LAMA1",
+    "MAPK3",
+    "MIR193A",
+    "NID1",
+    "PODXL",
+    "RARA",
+    "RELA",
+    "SYNPO",
+    "TCF21"
+  ]
+}

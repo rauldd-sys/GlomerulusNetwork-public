@@ -1,0 +1,24 @@
+{
+  "engine": "maboss",
+  "bnet": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/POD_uqcombat_pooled_pearson_FDR005_bin0.02/validation/_folded/full_folded.bnet",
+  "validation": "/projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv",
+  "n_genes": 521,
+  "n_experiments": 32,
+  "exp_pass": 13,
+  "exp_pass_strict": 13,
+  "exp_total": 31,
+  "exp_accuracy": 0.41935483870967744,
+  "exp_accuracy_strict": 0.41935483870967744,
+  "gene_correct": 52,
+  "gene_total": 72,
+  "gene_accuracy": 0.7222222222222222,
+  "n_skipped": 1,
+  "sample_count": 10000,
+  "max_time": 50,
+  "seed": 123456,
+  "genes_not_in_network": [
+    "GRP170",
+    "PRM1",
+    "RUBCN"
+  ]
+}

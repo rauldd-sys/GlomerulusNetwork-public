@@ -1,0 +1,47 @@
+% Pseudocode figure for build_per_exp_corr_network.py
+% Requires: \usepackage{algorithm} \usepackage{algpseudocode} \usepackage{amssymb}
+\begin{algorithm}[t]
+\caption{\textsc{BuildCorrelationPKN} --- per-experiment Spearman correlation with
+Fisher-combined $p$-values and Benjamini--Hochberg FDR filtering of a STRING-curated
+prior network.}
+\label{alg:pkn-fdr}
+\begin{algorithmic}[1]
+\Require Source PKN edges $E$ (each $(A,B)$ with sign $s\in\{-1,+1,2\}$, directedness
+         $d\in\{-1,0,1\}$, STRING score $c\ge\tau$); per-experiment count matrices
+         $\{X_e\}_{e\in\mathit{Exp}}$ (genes $\times$ samples; each single-species,
+         condition-balanced); FDR level $\alpha$; protected genes $P$.
+\Ensure  Filtered directed, signed PKN $E'$ (edge score $=|\bar\rho|\times$ STRING score).
+\Statex
+\State $E_{\mathrm{slots}} \gets \varnothing$
+\ForAll{edge $(A,B,s,d,c) \in E$}
+    \State $R \gets [\,];\ N \gets [\,];\ Q \gets [\,]$ \Comment{per-experiment $\rho$, $n$, $p$}
+    \ForAll{experiment $e \in \mathit{Exp}$}
+        \If{$A,B \in X_e$ \textbf{and} $\geq 5$ samples have both non-\textsc{nan}}
+            \State $(\rho,p) \gets \textsc{Spearman}(X_e[A],X_e[B])$ over those samples
+            \If{$\rho,p$ not \textsc{nan}}
+                \State append $\rho$ to $R$, $n$ to $N$, $\max(p,10^{-300})$ to $Q$
+            \EndIf
+        \EndIf
+    \EndFor
+    \If{$R = \varnothing$} \State \textbf{continue} \Comment{edge untestable $\Rightarrow$ drop} \EndIf
+    \State $\bar\rho \gets \textsc{WeightedMean}(R, N)$ \Comment{sample-size-weighted}
+    \State $p^{\ast} \gets \chi^2_{\mathrm{sf}}\big({-}2\textstyle\sum_i \ln Q_i,\ \mathrm{df}=2|Q|\big)$ \Comment{Fisher's combined $p$}
+    \ForAll{$(a,b) \in \textsc{DirectedSlots}(A,B,d)$} \Comment{$d{=}1{:}A{\to}B$; $d{=}0{:}$both; $d{=}{-}1{:}B{\to}A$}
+        \State $E_{\mathrm{slots}}[(a,b,s)] \gets (c,\bar\rho,p^{\ast})$
+    \EndFor
+\EndFor
+\Statex
+\If{$\rho_{\min} > 0$} drop slots with $|\bar\rho| < \rho_{\min}$ \Comment{optional floor (default off); curated signs trusted} \EndIf
+\State $\mathit{keep} \gets \textsc{BenjaminiHochberg}(\{p^{\ast}\}, \alpha)$ \Comment{$p^{\ast}_{(k)} \le (k/m)\alpha$ up to the largest such $k$}
+\ForAll{slot touching a gene in $P$} \State $\mathit{keep}[\text{slot}] \gets \mathbf{true}$ \Comment{rescue perturbed / readout edges} \EndFor
+\Statex
+\State $E' \gets \varnothing$
+\ForAll{kept slot $(a,b,s)$ with $(c,\bar\rho,p^{\ast})$}
+    \State $\mathit{score} \gets |\bar\rho|\cdot c$
+    \If{$s = 2$} \State $s \gets \operatorname{sign}(\bar\rho)$ \Comment{resolve ambiguous sign from the data} \EndIf
+    \State $E' \gets E' \cup \{(a \to b,\ \mathrm{sign}{=}s,\ \mathit{score})\}$
+\EndFor
+\State optionally add a self-loop $(g\!\to\!g,+1)$ for every zero-indegree node $g$ \Comment{avoid BONESIS forced-constant \textsc{unsat}}
+\State \Return $E'$
+\end{algorithmic}
+\end{algorithm}

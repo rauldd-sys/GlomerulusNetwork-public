@@ -1,0 +1,33 @@
+{
+  "run_id": "20260427_224150",
+  "params": {
+    "string_score": 0.5,
+    "bin_threshold": 0.5,
+    "maxclause": 3,
+    "iscale": null,
+    "connected": false,
+    "seed": 123456,
+    "include_exps": [
+      "RARRES1_KD",
+      "RARRES1_OE"
+    ],
+    "deseq_exps": [],
+    "use_combat": false
+  },
+  "start_time": "2026-04-27T22:41:50.358985",
+  "outcome": "DEGENERATE",
+  "wall_time_seconds": 721.3,
+  "network_stats": {
+    "has_solution": true,
+    "nodes": 2064,
+    "edges": 21955,
+    "positive_edges": 21949,
+    "negative_edges": 6,
+    "nontrivial_functions": 1031,
+    "is_degenerate": true
+  },
+  "error": null,
+  "combo_size": 2,
+  "phase": "allNORDic-2exps",
+  "end_time": "2026-04-27T22:53:52.011251"
+}

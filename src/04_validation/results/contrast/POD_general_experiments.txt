@@ -1,0 +1,7 @@
+# POD contrast set (6 experiments, scorable in all 8 networks; dedup=True)
+Exp  2 | SIRT1=KD -> {'NFKB1': 1, 'STAT3': 1}
+Exp  3 | DNMT1=KD -> {'PTEN': 1, 'VDR': 1, 'SNAI1': 0}
+Exp  4 | ILK=OE -> {'NPHS1': 0, 'TJP1': 0, 'DES': 1, 'FN1': 1, 'MMP9': 1, 'ACTA2': 1}
+Exp 17 | ACTN4=KD -> {'NPHS1': 0, 'NPHS2': 1, 'CD2AP': 1}
+Exp 19 | ACTN4=KD -> {'IL1B': 0, 'CXCL8': 0, 'NPHS1': 0, 'CCL2': 0}
+Exp 28 | NOTCH1=OE -> {'WT1': 0, 'NPHS1': 0, 'NPHS2': 0, 'PAX2': 1}

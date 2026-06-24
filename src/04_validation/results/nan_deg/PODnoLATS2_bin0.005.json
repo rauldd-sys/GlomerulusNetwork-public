@@ -1,0 +1,25 @@
+{
+  "engine": "maboss",
+  "bnet": "/import/pr_mending/Raul/GlomerulusNetwork/src/04_validation/results/nan_deg/folded/PODnoLATS2_bin0.005.bnet",
+  "validation": "/import/pr_mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv",
+  "n_genes": 452,
+  "n_experiments": 32,
+  "exp_pass": 4,
+  "exp_pass_strict": 3,
+  "exp_total": 29,
+  "exp_accuracy": 0.13793103448275862,
+  "exp_accuracy_strict": 0.10344827586206896,
+  "gene_correct": 24,
+  "gene_total": 70,
+  "gene_accuracy": 0.34285714285714286,
+  "n_skipped": 3,
+  "sample_count": 10000,
+  "max_time": 50,
+  "seed": 123456,
+  "genes_not_in_network": [
+    "GRP170",
+    "PRM1",
+    "RUBCN",
+    "TRPC6"
+  ]
+}

@@ -1,0 +1,109 @@
+% Chapter 4 — Results
+
+\chapter{Results}
+
+\label{ch:results}
+
+%----------------------------------------------------------------------------------------
+This chapter reports the inferred podocyte and \ac{PEC} models in pipeline order. It begins with the prior networks and the preprocessing built on them, the orthologue mapping that brings the cross-species \ac{PEC} data into a common gene space, and the sample structure and batch effects. It then turns to the binarisation, first read from differential-expression calls and then chosen by its fidelity to them, the solvability of the constraints, the proposed pipelines and their dynamical validation, and their topology and biology, closing with the full preprocessing sweep and a mixed-model analysis of the validation. The inference was swept over a large grid, 18 co-expression \acp{PKN} $\times$ five binarisation modes $\times$ 19 thresholds per cell, 3{,}420 jobs in all; the presentation focuses on four statistically defensible preprocessing pipelines (\autoref{tab:pipelines}) at both \ac{FDR} levels, since, as the validation shows, the literature panel cannot single out a winner among them.
+
+%----------------------------------------------------------------------------------------
+
+\section{Prior knowledge networks}
+\label{sec:res-pkn}
+
+Both cell types start from the same source network (\autoref{sec:methods-pkn}). For podocytes this source contains roughly 43{,}460 undirected edges over about 2{,}914 genes. The \ac{PEC} source, after adding the validation genes, contains 42{,}842. Two of the 47 \ac{PEC} genes of interest (\textit{IL1B}, \textit{TCF21}) were unexpressed and dropped, leaving 45 connected. The construction nests cleanly. The curated \ac{STRING} enrichment adds the same 2{,}507 signed and 997 directed edges to the shared backbone before the cell-specific genes grow the node and edge counts (\autoref{tab:pod-pkn}, \autoref{tab:pec-pkn}).
+
+[TABLE tab:pod-pkn: Podocyte PKN sizes: Original 5920 nodes/186745 edges; Meta-DEG 2859/39495/0 signed; Enriched STRING 2859/39495/2507 signed/997 directed; Source +PVR 2914/43460/2507/997]
+
+[TABLE tab:pec-pkn: PEC PKN sizes: same backbone; Source +PVR 2892/42842/2507/997]
+
+From this source the per-experiment co-expression filter builds 18 candidate \acp{PKN} per cell, crossing the count normalisation, the correlation (Pearson or Spearman, combined across experiments by Fisher's method or, for the pooled variant, a single pooled correlation) and the \ac{FDR} level. After filtering, the candidate priors retain roughly 1{,}100 to 2{,}400 genes depending on the variant; ComBat-seq and \ac{UQ}+ComBat give the sparsest priors and raw the densest. Most edge signs are resolved from the data rather than curated. \ac{STRING} supplies a resolved sign for only about 6\% of the source edges; the remaining $\sim$94\% are signed from the correlation $\rho$. Because co-expression skews positive, this resolution leaves the filtered networks predominantly activatory, with an inhibitory minority ranging from a few per cent under the raw and ComBat-seq filters to about a quarter under the \ac{UQ}+log variant.
+
+[TABLE tab:pipelines: four pipelines. P1 raw/per-exp Spearman/raw. P2 ComBat-seq(log2)/per-exp Spearman/ComBat-seq. P3 UQ+ComBat/per-exp Spearman/UQ. V UQ+ComBat/pooled Pearson/UQ. Both FDR 0.01 and 0.05.]
+
+The sign provenance was then stress-tested on the selected models. Two perturbed priors were re-inferred and re-validated: one with the noise-signed edges (resolved from $|\rho|<0.3$) removed, the other with their signs inverted. Both perturbations still solve in both cells. Removing the noise-signed edges (13 to 20\% of the total) leaves the lenient pass rate essentially unchanged ($0.36\to0.33$ podocytes, $0.36\to0.40$ \acp{PEC}). Inverting them nudges validation down, mildly for \acp{PEC} ($0.36\to0.27$, within sampling noise) and more for podocytes ($0.36\to0.24$). The podocyte inversion raises gene-level accuracy ($0.72\to0.86$) even as the joint-phenotype passes fall.
+
+[TABLE tab:sign-sensitivity: PEC baseline 4/11 lenient 0.36 gene 0.57; PEC edges removed 4/10 0.40 0.52; PEC signs inverted 3/11 0.27 0.57; POD baseline 8/22 0.36 0.72; POD edges removed 6/18 0.33 0.70; POD signs inverted 4/17 0.24 0.86.]
+
+%----------------------------------------------------------------------------------------
+
+\section{Cross-species orthologue mapping}
+\label{sec:res-orthologs}
+
+The two cross-species \ac{PEC} experiments are mapped into a common human gene space. The three-step mapping retains 16{,}470 human genes for the mouse experiment and 14{,}466 for the rat, 14{,}295 shared. Cross-checked against biomaRt, HomoloGene and g:Profiler, it agrees on the human symbol for 90 to 99\% of jointly-mapped genes.
+
+%----------------------------------------------------------------------------------------
+
+\section{Sample structure and batch effects}
+\label{sec:res-preprocessing}
+
+The exploratory \ac{PCA} shows the batch structure of the pooled panels: pooled, the leading axis separates samples by study of origin, and controls from different studies do not cluster by condition. Within each retained experiment the picture is the opposite and clean: control and treated replicates separate in every podocyte experiment and in both \ac{PEC} datasets. The separating axis is PC1 in all four podocyte experiments (69 to 94\% of the variance) and the mouse \ac{PEC}; in the rat \ac{PEC} the condition lies on PC2. The candidate RARRES1 knockdown shows no separation and was excluded; the VASN experiment had two replicates removed.
+
+The between-experiment difference is also deep by differential expression: ~80\% of genes differ between experiments per pairwise contrast, >40\% still at \ac{FDR} below $10^{-10}$, against only 8 to 17\% for the condition. For podocytes (all (conditionally-)immortalised human lines) this between-study variation is predominantly technical and is treated as a batch effect for ComBat-seq to correct. For \acp{PEC} it is largely genuine cross-species biology, so \ac{PEC} counts are left raw. Either way the per-experiment co-expression filter measures correlation within each experiment and combines afterwards, so no pooled correlation is dominated by the between-experiment or species axis.
+
+%----------------------------------------------------------------------------------------
+
+\section{Binarisation from differential-expression calls}
+\label{sec:res-deseq2bin}
+
+We first tested reading the binary signatures directly from each experiment's DESeq2 calls. Instead \textsc{bonesis} returned structurally trivial models (about half the nodes constant, the network fragmenting into hundreds of components) that validate at little above chance (gene-level accuracy 0.49 to 0.62). The \ac{DEG} calls pin far fewer constraints than even the loosest quantile threshold (788 determinate cells for podocytes, 0.1\% of the matrix, against 44{,}313 at $\zeta=0.01$; 1{,}300 vs 6{,}211 for \acp{PEC}). DESeq2 is kept as the independent reference, not used as the binarisation itself.
+
+%----------------------------------------------------------------------------------------
+
+\section{Binarisation choice by differential-expression fidelity}
+\label{sec:res-binfidelity}
+
+Each pipeline was scored on how faithfully its control-to-perturbed state change reproduces the DESeq2 differential direction across the $\zeta$ grid (directional recall of high-confidence \acp{DEG}). Raw, ComBat-seq and \ac{UQ}-only preserve the direction best (63 to 67\% mean recall, peaking 88 to 93\% at $\zeta=0.10$), while the two log2 pipelines lose 15 to 25 points. Sign disagreement is near zero, so the deficit is abstention. The four pipelines use only these top-tier binarisations.
+
+[TABLE tab:binfidelity: ComBat-seq 0.66/0.67; Raw 0.64/0.67; UQ-only 0.63/0.67; UQ+ComBat 0.57/0.50; UQ+log 0.56/0.49.]
+
+%----------------------------------------------------------------------------------------
+
+\section{Solvability of the inference}
+\label{sec:res-solvability}
+
+Each experiment asks the network to settle from its control state (perturbed gene clamped) into the perturbed signature; one rule set per gene must meet every experiment at once. Every single-experiment run solved across the whole $\zeta$ range up to $0.5$, so the prior reproduces any one experiment even at maximal determinacy; the obstruction is in the joint demand. Pooling contracts the largest solvable threshold from $\zeta=0.5$ (singletons) to $\zeta\leq0.10$ (most pairs) and $\zeta\leq0.05$ (triples), with combinations containing GPR124\_OE and RARRES1\_OE breaking first at $\zeta=0.01$. On the focused grid the full panel of each pipeline solves only at low $\zeta$ (V highest: $\zeta\leq0.05$ podocyte, $\leq0.075$ \ac{PEC}). Across the grid, 389 of 1{,}710 (23\%) podocyte and 763 of 1{,}710 (45\%) \ac{PEC} configurations solved (SUCCESS only). Solvability cannot rank the pipelines, since all four solve in this band.
+
+%----------------------------------------------------------------------------------------
+
+\section{Comparison of the proposed pipelines}
+\label{sec:res-pipelines}
+
+The inferred networks are of similar scale (1{,}086 to 1{,}503 nodes podocyte, 865 to 1{,}267 \ac{PEC}), predominantly activatory. Against the literature panel they reproduce a baseline (~38\% podocyte, ~23\% \ac{PEC}) and land in one narrow band of lenient pass rates 0.17 to 0.45 (P1 $0.36/0.36$, P2 $0.45/0.17$, P3 $0.45/0.18$, V $0.35/0.25$). Ranking by this band would put raw-Spearman and ComBat-seq slightly ahead, but the spread is small, so no pipeline stands out.
+
+%----------------------------------------------------------------------------------------
+
+\section{Dynamical validation}
+\label{sec:res-validation}
+
+Each model was scored against the literature experiments by the lenient pass. If the inferred regulation drove the readouts, a pass should be perturbation-driven and the panel validate well above chance. Each model reproduces the panel at baseline. But the perturbed gene and a tested readout lie in the same connected component in only one to six of the ~twelve scorable \ac{PEC} experiments per model, and a minority of podocyte ones, so a pass often records the readout's resting value matching the literature rather than the perturbation driving it. On this panel alone no preprocessing combination emerges as stronger.
+
+%----------------------------------------------------------------------------------------
+
+\section{Structure of the proposed pipelines}
+\label{sec:res-topology}
+
+\textsc{bonesis} enumerates up to one hundred solutions per configuration, each structurally distinct (mean pairwise Jaccard $0.07$ to $0.14$), yet scoring all against a readout-shuffle null leaves the median pass rate at the null in every configuration (raw-Spearman: $0.32$ vs null $0.26$ podocyte; $0.14$ vs $0.13$ \ac{PEC}). The selected solution is a middling validator (14 to 29\% of passes perturbation-driven), and pass-rate variance is attributable to experiments (78 to 87\%), the solution intraclass correlation near zero. The representative podocyte network: 1{,}119 nodes, 904 edges, 284 components; \ac{PEC} 1{,}108/855/298. Modules annotated by over-representation (GO/KEGG/Reactome) map onto recognisable programmes; \textit{TGFB1} and \textit{EGFR} emerge as hubs.
+
+\paragraph{Functional re-weighting.} The inferred network is a strict subsample of the meta-DEG prior. A differential over-representation localises the functional shift almost entirely to the co-expression filter; the Boolean inference and trimming is functionally neutral.
+
+%----------------------------------------------------------------------------------------
+
+\section{Full sweep across binarisation and prior}
+\label{sec:res-fullsweep}
+
+A variance decomposition over the knobs leaves binarisation and \ac{PKN}$\times$binarisation below 1\% in \acp{PEC} and a few per cent in podocytes, against an experiment term of 30 to 39\%, with $\zeta$ contributing nothing. The per-experiment Spearman and pooled Pearson priors share 56 to 81\% of their edges at FDR005 with 95 to 99\% sign-agreement, and validate indistinguishably for \acp{PEC} ($\Delta=-0.3$ pp, $p=0.79$) and differ only modestly for podocytes (Pearson $+6.9$ pp, $p=0.0017$). Spearman is retained on principle.
+
+[TABLE tab:val-decomp: variance source PEC/POD/POD>=80%: PKN 0.0/1.0/1.5; Binarisation 0.3/0.2/0.2; PKN×bin 0.0/0.4/4.0; Experiment 39/30/33; Model discriminability 0.3/1.5/5.7.]
+
+%----------------------------------------------------------------------------------------
+
+\section{Mixed-model analysis of the validation}
+\label{sec:res-glmm}
+
+A logistic mixed model of pass/fail with experiments as random effect: experiment ICC 0.39 \ac{PEC} / 0.30 podocyte, model at most 0.014, and the experiment-only null preferred by \ac{BIC} in both cells. In \acp{PEC} no knob is significant (\ac{PKN} $p=0.999$); in podocytes \ac{PKN} reaches nominal significance ($p=0.032$) but explains under 2\% and still loses by \ac{BIC}. Adding the experiment random effect lowers the \ac{AIC} by 443 (podocyte) and 251 (\ac{PEC}); a further model random effect changes it by at most two.
+
+[TABLE tab:val-icc: PEC ICC exp 0.39 model 0.000 null weight 0.91; POD exp 0.30 model 0.014 null weight 0.74.]
+
+\paragraph{What the validation does not claim.} The panel supports a coarse plausibility check and no more. It is not claimed that any \ac{PKN} or binarisation validates better, that configurations are biologically validated, or that the activatory regulation reflects curated biology rather than data-driven sign resolution. A lead driven by the trivial all-off phenotype is an artefact, not a selection criterion.

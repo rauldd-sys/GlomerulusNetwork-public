@@ -1,0 +1,15 @@
+{
+  "run_name": "Glomerulus_stratA_VASNonly_FDR005",
+  "run_dir": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Glomerulus_stratA_VASNonly_FDR005",
+  "bnet": "solution_connected.bnet",
+  "engine": "maboss",
+  "validation_tsv": "/projects/mending/Raul/GlomerulusNetwork/data/glomerulus_data/validation_data/Pert_genes_val_Glom_ALL.tsv",
+  "results_dir": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/condor",
+  "fold_script": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/constant_fold.py",
+  "validate_script": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/validate_bnet.py",
+  "sample_count": 1000,
+  "max_time": 50,
+  "seed": 123456,
+  "null": 0,
+  "threads": 4
+}

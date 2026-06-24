@@ -1,0 +1,2 @@
+/projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/condor_null/_jobs/job_001.json
+/projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/condor_null/_jobs/job_002.json

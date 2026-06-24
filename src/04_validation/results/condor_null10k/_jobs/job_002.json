@@ -1,0 +1,15 @@
+{
+  "run_name": "Podocyte_combatseq_FDR005",
+  "run_dir": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_combatseq_FDR005",
+  "bnet": "solution_connected.bnet",
+  "engine": "maboss",
+  "validation_tsv": "/projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv",
+  "results_dir": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/condor_null10k",
+  "fold_script": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/constant_fold.py",
+  "validate_script": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/validate_bnet.py",
+  "sample_count": 10000,
+  "max_time": 50,
+  "seed": 123456,
+  "null": 100,
+  "threads": 8
+}

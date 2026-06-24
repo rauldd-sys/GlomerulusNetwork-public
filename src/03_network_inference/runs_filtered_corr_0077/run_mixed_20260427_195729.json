@@ -1,0 +1,28 @@
+{
+  "run_id": "20260427_195729",
+  "params": {
+    "string_score": 0.5,
+    "bin_threshold": 0.25,
+    "maxclause": 3,
+    "iscale": null,
+    "connected": false,
+    "seed": 123456,
+    "include_exps": [
+      "GPR124_OE",
+      "LATS2_OE",
+      "RARRES1_KD",
+      "RARRES1_OE",
+      "VASN_KD"
+    ],
+    "deseq_exps": [],
+    "use_combat": false
+  },
+  "start_time": "2026-04-27T19:57:29.980381",
+  "outcome": "NO_SOLUTION",
+  "wall_time_seconds": 337.6,
+  "network_stats": null,
+  "error": null,
+  "combo_size": 5,
+  "phase": "allNORDic-5exps",
+  "end_time": "2026-04-27T20:03:07.547650"
+}

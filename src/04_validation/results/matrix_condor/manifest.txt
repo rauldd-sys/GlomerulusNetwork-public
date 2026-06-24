@@ -1,0 +1,14 @@
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_combatseq_FDR005 /projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_raw_FDR005 /projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_raw_FDR010 /projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_rawperexp_uqpooledpearson_FDR005_bin0.05 /projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_uqcombat_pearson_FDR005_bin0.03 /projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_uqcombat_pooled_pearson_FDR005_bin0.03 /projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/POD_combatseq_uqpooledpearson_FDR005_bin0.04 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/POD_raw_uqpooledpearson_FDR005_bin0.02 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/POD_uqcombat_pooled_pearson_FDR005_bin0.02 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/POD_uqcombat_pooled_pearson_FDR005_bin0.05 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_combatseq_FDR005 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_combatseq_FDR005_bin0.02 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_raw_FDR005 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_raw_FDR010 /projects/mending/Raul/GlomerulusNetwork/data/podocyte_data/validation_data/Pert_genes_val_expanded.tsv

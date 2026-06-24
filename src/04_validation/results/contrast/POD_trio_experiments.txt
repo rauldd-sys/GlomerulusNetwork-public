@@ -1,0 +1,15 @@
+# POD contrast set (14 experiments, scorable in all 3 networks; dedup=True)
+Exp  0 | TGFB1=OE -> {'NPHS1': 0, 'LRP2': 0}
+Exp  2 | SIRT1=KD -> {'NFKB1': 1, 'STAT3': 1}
+Exp  3 | DNMT1=KD -> {'PTEN': 1, 'VDR': 1, 'SNAI1': 0}
+Exp  4 | ILK=OE -> {'NPHS1': 0, 'TJP1': 0, 'DES': 1, 'FN1': 1, 'MMP9': 1, 'ACTA2': 1}
+Exp  5 | WT1=KD -> {'NPHS1': 0}
+Exp  6 | WT1=KD -> {'NPHS1': 0, 'PODXL': 0}
+Exp 12 | GDF15=KD -> {'XBP1': 1, 'GRP170': 1, 'HSPA5': 1}
+Exp 13 | WT1=KD -> {'NPHS2': 0, 'SYNPO': 0}
+Exp 15 | NPHS2=KD -> {'NPHS1': 0, 'CD2AP': 1}
+Exp 17 | ACTN4=KD -> {'NPHS1': 0, 'NPHS2': 1, 'CD2AP': 1}
+Exp 19 | ACTN4=KD -> {'IL1B': 0, 'CXCL8': 0, 'NPHS1': 0, 'CCL2': 0}
+Exp 26 | LMX1B=KD -> {'NPHS2': 0}
+Exp 27 | WT1=KD -> {'NPHS2': 0, 'MAFB': 0}
+Exp 28 | NOTCH1=OE -> {'WT1': 0, 'NPHS1': 0, 'NPHS2': 0, 'PAX2': 1}

@@ -1,0 +1,229 @@
+{
+  "paths": {
+    "raw_counts_out": "../../../data/podocyte_data/raw_counts/combined_raw_counts_matrix.csv",
+    "combatseq_counts_out": "../../../data/podocyte_data/combatseq_counts/combined_counts_matrix.csv"
+  },
+  "raw_sources": {
+    "PARCC": {
+      "type": "rsem",
+      "rsem_dir": "../../../data/PARCC/raw/Donnees RSEM brutes NGS21-103 shVASN Humain",
+      "rsem_files": {
+        "Scramble_1": "Scramble_1_S11.resultsRSEM.genes.results",
+        "Scramble_3": "Scramble_3_S13.resultsRSEM.genes.results",
+        "Scramble_4": "Scramble_4_S14.resultsRSEM.genes.results",
+        "SH.Vasn_1": "SH-Vasn_1_S15.resultsRSEM.genes.results",
+        "SH.Vasn_2": "SH-Vasn_2_S16.resultsRSEM.genes.results",
+        "SH.Vasn_3": "SH-Vasn_3_S17.resultsRSEM.genes.results"
+      },
+      "annotation_map": {
+        "path": "../../../data/PARCC/NGS21-103_Human_podocyte_VasnKO_vs_CT_ensemblGRCh38r101_deseq2_NormalizedMatrix.tsv",
+        "id_col": "ensembl_gene_id",
+        "symbol_col": "hgnc_symbol"
+      }
+    },
+    "LATS2": {
+      "type": "geo_tsv",
+      "counts_path": "../../../data/geo_downloads/GSE114987/GSE114987_raw_counts_GRCh38.p13_NCBI.tsv",
+      "id_col": "GeneID",
+      "annotation_map": {
+        "path": "../../../data/geo_downloads/gene_id_to_symbol_cache.tsv",
+        "id_col": "raw_id",
+        "symbol_col": "symbol"
+      }
+    },
+    "RARRES1_OE": {
+      "type": "geo_tsv",
+      "counts_path": "../../../data/geo_downloads/GSE151484/GSE151484_raw_counts_GRCh38.p13_NCBI.tsv",
+      "id_col": "GeneID",
+      "annotation_map": {
+        "path": "../../../data/geo_downloads/gene_id_to_symbol_cache.tsv",
+        "id_col": "raw_id",
+        "symbol_col": "symbol"
+      }
+    },
+    "GPR124": {
+      "type": "featurecounts",
+      "counts_path": "../../../data/geo_downloads/GSE280773/featureCounts_deseq2.txt",
+      "annotation_map": {
+        "path": "../../../data/geo_downloads/gene_id_to_symbol_cache.tsv",
+        "id_col": "raw_id",
+        "symbol_col": "symbol"
+      }
+    }
+  },
+  "split": {
+    "input_counts": "../../../data/podocyte_data/raw_counts/combined_raw_counts_matrix.csv",
+    "output_dir": "../../../data/podocyte_data/raw_counts_split",
+    "experiments": [
+      {
+        "id": "PARCC",
+        "fname": "NGS21-103_PARCC.csv",
+        "ctrl": ["Scramble_1", "Scramble_3", "Scramble_4"],
+        "treat": ["SH.Vasn_1", "SH.Vasn_2", "SH.Vasn_3"],
+        "perturbed": "VASN",
+        "perturbation": "KD",
+        "cell_line": "Pod1"
+      },
+      {
+        "id": "LATS2",
+        "fname": "GSE114987_LATS2.csv",
+        "ctrl": ["GSM3161972", "GSM3161973", "GSM3161974", "GSM3161975"],
+        "treat": ["GSM3161976", "GSM3161977", "GSM3161978", "GSM3161979"],
+        "perturbed": "LATS2",
+        "perturbation": "OE",
+        "cell_line": "Pod2"
+      },
+      {
+        "id": "RARRES1_OE",
+        "fname": "GSE151484_RARRES1_OE.csv",
+        "ctrl": ["GSM4579271", "GSM4579272", "GSM4579273"],
+        "treat": ["GSM4579274", "GSM4579275", "GSM4579276"],
+        "perturbed": "RARRES1",
+        "perturbation": "OE",
+        "cell_line": "Pod3"
+      },
+      {
+        "id": "GPR124",
+        "fname": "GSE280773_GPR124.csv",
+        "ctrl": ["NC-C1", "NC-C2", "NC-C3"],
+        "treat": ["OE-C1", "OE-C2", "OE-C3"],
+        "perturbed": "GPR124",
+        "perturbation": "OE",
+        "cell_line": "Pod4"
+      }
+    ]
+  },
+  "combatseq_split": {
+    "input_counts": "../../../data/podocyte_data/combatseq_counts/combined_counts_matrix.csv",
+    "output_dir": "../../../data/podocyte_data/combatseq_counts",
+    "experiments": [
+      {
+        "id": "PARCC",
+        "fname": "NGS21-103_PARCC.csv",
+        "ctrl": ["Scramble_1", "Scramble_3", "Scramble_4"],
+        "treat": ["SH.Vasn_1", "SH.Vasn_2", "SH.Vasn_3"],
+        "perturbed": "VASN",
+        "perturbation": "KD",
+        "cell_line": "Pod1"
+      },
+      {
+        "id": "LATS2",
+        "fname": "GSE114987_LATS2.csv",
+        "ctrl": ["GSM3161972", "GSM3161973", "GSM3161974", "GSM3161975"],
+        "treat": ["GSM3161976", "GSM3161977", "GSM3161978", "GSM3161979"],
+        "perturbed": "LATS2",
+        "perturbation": "OE",
+        "cell_line": "Pod2"
+      },
+      {
+        "id": "RARRES1_OE",
+        "fname": "GSE151484_RARRES1_OE.csv",
+        "ctrl": ["GSM4579271", "GSM4579272", "GSM4579273"],
+        "treat": ["GSM4579274", "GSM4579275", "GSM4579276"],
+        "perturbed": "RARRES1",
+        "perturbation": "OE",
+        "cell_line": "Pod3"
+      },
+      {
+        "id": "GPR124",
+        "fname": "GSE280773_GPR124.csv",
+        "ctrl": ["NC-C1", "NC-C2", "NC-C3"],
+        "treat": ["OE-C1", "OE-C2", "OE-C3"],
+        "perturbed": "GPR124",
+        "perturbation": "OE",
+        "cell_line": "Pod4"
+      }
+    ]
+  },
+  "combatseq": {
+    "input_counts": "../../../data/podocyte_data/raw_counts/combined_raw_counts_matrix.csv",
+    "output_counts": "../../../data/podocyte_data/combatseq_counts/combined_counts_matrix.csv",
+    "force_keep_genes": ["GPR124", "RARRES1", "VASN", "LATS2"]
+  },
+  "normalize": {
+    "input_counts": "../../../data/podocyte_data/combatseq_counts/combined_counts_matrix.csv",
+    "output_dir": "../../../data/podocyte_data/normalized_counts_split",
+    "experiments": [
+      {
+        "id": "PARCC",
+        "fname": "NGS21-103_PARCC.csv",
+        "ctrl": ["Scramble_1", "Scramble_3", "Scramble_4"],
+        "treat": ["SH.Vasn_1", "SH.Vasn_2", "SH.Vasn_3"],
+        "perturbed": "VASN",
+        "perturbation": "KD",
+        "cell_line": "Pod1"
+      },
+      {
+        "id": "LATS2",
+        "fname": "GSE114987_LATS2.csv",
+        "ctrl": ["GSM3161972", "GSM3161973", "GSM3161974", "GSM3161975"],
+        "treat": ["GSM3161976", "GSM3161977", "GSM3161978", "GSM3161979"],
+        "perturbed": "LATS2",
+        "perturbation": "OE",
+        "cell_line": "Pod2"
+      },
+      {
+        "id": "RARRES1_OE",
+        "fname": "GSE151484_RARRES1_OE.csv",
+        "ctrl": ["GSM4579271", "GSM4579272", "GSM4579273"],
+        "treat": ["GSM4579274", "GSM4579275", "GSM4579276"],
+        "perturbed": "RARRES1",
+        "perturbation": "OE",
+        "cell_line": "Pod3"
+      },
+      {
+        "id": "GPR124",
+        "fname": "GSE280773_GPR124.csv",
+        "ctrl": ["NC-C1", "NC-C2", "NC-C3"],
+        "treat": ["OE-C1", "OE-C2", "OE-C3"],
+        "perturbed": "GPR124",
+        "perturbation": "OE",
+        "cell_line": "Pod4"
+      }
+    ]
+  },
+  "uq_combat": {
+    "input_counts": "../../../data/podocyte_data/raw_counts/combined_raw_counts_matrix.csv",
+    "output_counts": "../../../data/podocyte_data/uq_combat_counts/combined_counts_matrix.csv",
+    "output_dir": "../../../data/podocyte_data/uq_combat_counts_split",
+    "force_keep_genes": ["GPR124", "RARRES1", "VASN", "LATS2"],
+    "experiments": [
+      {
+        "id": "PARCC",
+        "fname": "NGS21-103_PARCC.csv",
+        "ctrl": ["Scramble_1", "Scramble_3", "Scramble_4"],
+        "treat": ["SH.Vasn_1", "SH.Vasn_2", "SH.Vasn_3"],
+        "perturbed": "VASN",
+        "perturbation": "KD",
+        "cell_line": "Pod1"
+      },
+      {
+        "id": "LATS2",
+        "fname": "GSE114987_LATS2.csv",
+        "ctrl": ["GSM3161972", "GSM3161973", "GSM3161974", "GSM3161975"],
+        "treat": ["GSM3161976", "GSM3161977", "GSM3161978", "GSM3161979"],
+        "perturbed": "LATS2",
+        "perturbation": "OE",
+        "cell_line": "Pod2"
+      },
+      {
+        "id": "RARRES1_OE",
+        "fname": "GSE151484_RARRES1_OE.csv",
+        "ctrl": ["GSM4579271", "GSM4579272", "GSM4579273"],
+        "treat": ["GSM4579274", "GSM4579275", "GSM4579276"],
+        "perturbed": "RARRES1",
+        "perturbation": "OE",
+        "cell_line": "Pod3"
+      },
+      {
+        "id": "GPR124",
+        "fname": "GSE280773_GPR124.csv",
+        "ctrl": ["NC-C1", "NC-C2", "NC-C3"],
+        "treat": ["OE-C1", "OE-C2", "OE-C3"],
+        "perturbed": "GPR124",
+        "perturbation": "OE",
+        "cell_line": "Pod4"
+      }
+    ]
+  }
+}

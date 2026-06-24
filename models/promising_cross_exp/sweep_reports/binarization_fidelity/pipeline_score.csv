@@ -1,0 +1,11 @@
+cell,pipeline,mean_recall,peak_recall,mean_kappa,peak_kappa,mean_sign_flip
+podocyte,combatseq,0.663,0.881,0.044,0.062,0.003
+podocyte,raw,0.635,0.879,0.039,0.048,0.0
+podocyte,uq,0.63,0.873,0.04,0.054,0.0
+podocyte,uqcombat,0.57,0.844,0.035,0.046,0.0
+podocyte,uqlog,0.558,0.832,0.033,0.045,0.0
+pec,combatseq,0.665,0.889,0.139,0.163,0.001
+pec,raw,0.671,0.92,0.124,0.139,0.0
+pec,uq,0.669,0.928,0.121,0.134,0.0
+pec,uqcombat,0.495,0.75,0.085,0.089,0.0
+pec,uqlog,0.494,0.753,0.085,0.089,0.0

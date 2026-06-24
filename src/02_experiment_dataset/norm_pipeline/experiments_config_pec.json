@@ -1,0 +1,110 @@
+{
+  "paths": {
+    "raw_counts_out": "../../../data/pec_data/raw_counts/combined_raw_counts_matrix.csv",
+    "combatseq_counts_out": "../../../data/pec_data/combatseq_counts/combined_counts_matrix.csv"
+  },
+  "_comment": "PEC raw human-ortholog counts are assembled by orthologs_to_human.R (mouse+rat -> HGNC, union matrix), not by build_raw_counts_from_sources.R. combatseq.R builds the batch vector by experiment id, so one-experiment-per-species => batch == species; group == control/treated is balanced within each species.",
+  "split": {
+    "input_counts": "../../../data/pec_data/raw_counts/combined_raw_counts_matrix.csv",
+    "output_dir": "../../../data/pec_data/raw_counts_split",
+    "experiments": [
+      {
+        "id": "PEC_EGFR_OE",
+        "fname": "NGS23-014_PEC_EGFR_OE.csv",
+        "ctrl": ["DMSO_1", "DMSO_2", "DMSO_3"],
+        "treat": ["EGFR_1", "EGFR_2", "EGFR_3"],
+        "perturbed": "EGFR",
+        "perturbation": "OE",
+        "cell_line": "PECMouse"
+      },
+      {
+        "id": "PEC_TGFB1_OE",
+        "fname": "Rat_PEC_TGFB1_OE.csv",
+        "ctrl": ["BL_48_1_count", "BL_48_3_count", "BL_48_4_count", "BL_48_5_count", "BL_48_6_count"],
+        "treat": ["TGFb_48_1_count", "TGFb_48_3_count", "TGFb_48_4_count", "TGFb_48_5_count", "TGFb_48_6_count"],
+        "perturbed": "TGFB1",
+        "perturbation": "OE",
+        "cell_line": "PECRat"
+      }
+    ]
+  },
+  "combatseq_split": {
+    "input_counts": "../../../data/pec_data/combatseq_counts/combined_counts_matrix.csv",
+    "output_dir": "../../../data/pec_data/combatseq_counts",
+    "experiments": [
+      {
+        "id": "PEC_EGFR_OE",
+        "fname": "NGS23-014_PEC_EGFR_OE.csv",
+        "ctrl": ["DMSO_1", "DMSO_2", "DMSO_3"],
+        "treat": ["EGFR_1", "EGFR_2", "EGFR_3"],
+        "perturbed": "EGFR",
+        "perturbation": "OE",
+        "cell_line": "PECMouse"
+      },
+      {
+        "id": "PEC_TGFB1_OE",
+        "fname": "Rat_PEC_TGFB1_OE.csv",
+        "ctrl": ["BL_48_1_count", "BL_48_3_count", "BL_48_4_count", "BL_48_5_count", "BL_48_6_count"],
+        "treat": ["TGFb_48_1_count", "TGFb_48_3_count", "TGFb_48_4_count", "TGFb_48_5_count", "TGFb_48_6_count"],
+        "perturbed": "TGFB1",
+        "perturbation": "OE",
+        "cell_line": "PECRat"
+      }
+    ]
+  },
+  "combatseq": {
+    "input_counts": "../../../data/pec_data/raw_counts/combined_raw_counts_matrix.csv",
+    "output_counts": "../../../data/pec_data/combatseq_counts/combined_counts_matrix.csv",
+    "force_keep_genes": ["EGFR", "TGFB1"]
+  },
+  "normalize": {
+    "input_counts": "../../../data/pec_data/combatseq_counts/combined_counts_matrix.csv",
+    "output_dir": "../../../data/pec_data/normalized_counts_split",
+    "experiments": [
+      {
+        "id": "PEC_EGFR_OE",
+        "fname": "NGS23-014_PEC_EGFR_OE.csv",
+        "ctrl": ["DMSO_1", "DMSO_2", "DMSO_3"],
+        "treat": ["EGFR_1", "EGFR_2", "EGFR_3"],
+        "perturbed": "EGFR",
+        "perturbation": "OE",
+        "cell_line": "PECMouse"
+      },
+      {
+        "id": "PEC_TGFB1_OE",
+        "fname": "Rat_PEC_TGFB1_OE.csv",
+        "ctrl": ["BL_48_1_count", "BL_48_3_count", "BL_48_4_count", "BL_48_5_count", "BL_48_6_count"],
+        "treat": ["TGFb_48_1_count", "TGFb_48_3_count", "TGFb_48_4_count", "TGFb_48_5_count", "TGFb_48_6_count"],
+        "perturbed": "TGFB1",
+        "perturbation": "OE",
+        "cell_line": "PECRat"
+      }
+    ]
+  },
+  "uq_combat": {
+    "input_counts": "../../../data/pec_data/raw_counts/combined_raw_counts_matrix.csv",
+    "output_counts": "../../../data/pec_data/uq_combat_counts/combined_counts_matrix.csv",
+    "output_dir": "../../../data/pec_data/uq_combat_counts_split",
+    "force_keep_genes": ["EGFR", "TGFB1"],
+    "experiments": [
+      {
+        "id": "PEC_EGFR_OE",
+        "fname": "NGS23-014_PEC_EGFR_OE.csv",
+        "ctrl": ["DMSO_1", "DMSO_2", "DMSO_3"],
+        "treat": ["EGFR_1", "EGFR_2", "EGFR_3"],
+        "perturbed": "EGFR",
+        "perturbation": "OE",
+        "cell_line": "PECMouse"
+      },
+      {
+        "id": "PEC_TGFB1_OE",
+        "fname": "Rat_PEC_TGFB1_OE.csv",
+        "ctrl": ["BL_48_1_count", "BL_48_3_count", "BL_48_4_count", "BL_48_5_count", "BL_48_6_count"],
+        "treat": ["TGFb_48_1_count", "TGFb_48_3_count", "TGFb_48_4_count", "TGFb_48_5_count", "TGFb_48_6_count"],
+        "perturbed": "TGFB1",
+        "perturbation": "OE",
+        "cell_line": "PECRat"
+      }
+    ]
+  }
+}

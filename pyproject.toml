@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "glomerulus"
+version = "0.1.0"
+description = "Boolean gene-regulatory-network inference for podocytes (FSGS) — NORDic+BONESIS pipeline + reusable orchestration helpers."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Raul Duran", email = "rdurandealba@gmail.com" }]
+license = { text = "MIT" }
+keywords = ["bioinformatics", "boolean-network", "nordic", "bonesis", "podocyte", "fsgs"]
+
+dependencies = [
+    "numpy",
+    "pandas",
+    "scipy",
+    "scikit-learn",
+    "networkx",
+    "psutil",
+    "requests",
+]
+
+[project.optional-dependencies]
+nordic = [
+    # NORDic + bonesis come from the vendored editable install at ../nordic-pkg
+    # or the conda env defined in test_nordic.yml; not pinned here.
+]
+test = [
+    "pytest",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/glomerulus"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/glomerulus", "README.md", "pyproject.toml"]

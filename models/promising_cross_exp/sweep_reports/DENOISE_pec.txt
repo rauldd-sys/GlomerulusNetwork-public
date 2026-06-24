@@ -1,0 +1,50 @@
+### PEC — MaBoSS/folded, ranked Lenient→Gene%  (n=90)
+   (SameComp = scorable experiments where pert reaches a readout in the CONNECTED net;
+    SameComp&Pass = of those, how many pass)
+
+                                pkn   binmode  zeta  Scorable  Lenient  SameComp  SameComp&Pass
+          raw_pearson_perexp_FDR001        uq 0.035        12        6         1              1
+    combatseq_pearson_perexp_FDR005       raw 0.070        11        6         6              3
+   combatseq_spearman_perexp_FDR001 combatseq 0.060        12        6         3              1
+      rawlog2_pearson_perexp_FDR005  uqcombat 0.045        13        6         9              3
+combatseqlog2_pearson_perexp_FDR001        uq 0.080        12        5         5              2
+    combatseq_pearson_perexp_FDR005     uqlog 0.045        10        5         3              1
+          raw_pearson_perexp_FDR001  uqcombat 0.025         9        5         0              0
+          raw_pearson_perexp_FDR001     uqlog 0.020        11        5         1              0
+combatseqlog2_pearson_perexp_FDR005     uqlog 0.045        13        5         2              0
+        uqlog_pearson_pooled_FDR005       raw 0.070        12        5         2              0
+   combatseq_spearman_perexp_FDR005       raw 0.070        12        5         6              3
+     uqcombat_pearson_perexp_FDR001  uqcombat 0.025        11        5         1              0
+
+========================================================================
+TOP 10  |  common scorable = 6  |  common scorable & same-component = 0
+========================================================================
+                                pkn   binmode  zeta  Lenient_raw  pass/6common  rate%  pass/0cmp  GenePct
+   combatseq_spearman_perexp_FDR001 combatseq 0.060            6             4     67          0       81
+    combatseq_pearson_perexp_FDR005     uqlog 0.045            5             4     67          0       79
+combatseqlog2_pearson_perexp_FDR001        uq 0.080            5             3     50          0       89
+    combatseq_pearson_perexp_FDR005       raw 0.070            6             3     50          0       83
+          raw_pearson_perexp_FDR001  uqcombat 0.025            5             3     50          0       73
+      rawlog2_pearson_perexp_FDR005  uqcombat 0.045            6             3     50          0       67
+          raw_pearson_perexp_FDR001        uq 0.035            6             2     33          0       86
+          raw_pearson_perexp_FDR001     uqlog 0.020            5             2     33          0       73
+combatseqlog2_pearson_perexp_FDR005     uqlog 0.045            5             2     33          0       72
+        uqlog_pearson_pooled_FDR005       raw 0.070            5             2     33          0       70
+
+========================================================================
+TOP 5  |  common scorable = 8  |  common scorable & same-component = 0
+========================================================================
+                                pkn   binmode  zeta  Lenient_raw  pass/8common  rate%  pass/0cmp  GenePct
+   combatseq_spearman_perexp_FDR001 combatseq 0.060            6             5     62          0       81
+combatseqlog2_pearson_perexp_FDR001        uq 0.080            5             4     50          0       89
+    combatseq_pearson_perexp_FDR005       raw 0.070            6             4     50          0       83
+      rawlog2_pearson_perexp_FDR005  uqcombat 0.045            6             4     50          0       67
+          raw_pearson_perexp_FDR001        uq 0.035            6             3     38          0       86
+
+========================================================================
+TOP 3  |  common scorable = 10  |  common scorable & same-component = 0
+========================================================================
+                             pkn   binmode  zeta  Lenient_raw  pass/10common  rate%  pass/0cmp  GenePct
+combatseq_spearman_perexp_FDR001 combatseq 0.060            6              6     60          0       81
+ combatseq_pearson_perexp_FDR005       raw 0.070            6              5     50          0       83
+       raw_pearson_perexp_FDR001        uq 0.035            6              4     40          0       86

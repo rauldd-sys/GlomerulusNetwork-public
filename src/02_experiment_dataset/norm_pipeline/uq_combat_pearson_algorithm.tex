@@ -1,0 +1,39 @@
+% Pseudocode figure for uq_combat_normalize.R + pooled-Pearson path of build_per_exp_corr_network.py
+% Requires: \usepackage{algorithm} \usepackage{algpseudocode} \usepackage{amssymb}
+\begin{algorithm}[t]
+\caption{\textsc{UQComBatPearsonPKN} --- UQ\,$+$\,log2\,$+$\,ComBat normalization
+(Johnson \& Krishnan 2022) feeding a pooled-Pearson Benjamini--Hochberg FDR edge filter;
+the alternate normalization branch to Alg.~\ref{alg:pkn-fdr} / Alg.~\ref{alg:binarize}.}
+\label{alg:uq-combat-pearson}
+\begin{algorithmic}[1]
+\Require Raw counts $X$ (genes $\times$ samples) with experiments partitioning samples
+         into controls $C$ / treated $T$; force-keep genes $F$; source PKN $E$ (edges
+         $(A,B,s,d,c)$); FDR level $\alpha$; protected genes $P$.
+\Ensure  UQ$+$log2$+$ComBat matrix $Y$ and the pooled-Pearson FDR-filtered PKN $E'$.
+\Statex
+\State restrict $X$ to the experiment samples; drop genes with $\sum_s X[g,s]=0$ \Comment{no signal breaks UQ / log / ComBat}
+\For{each sample $s$} \Comment{Step 1 --- Upper-Quartile (Bullard 2010)}
+    \State $q_s \gets$ 75th percentile of $\{X[g,s] : X[g,s]>0\}$
+    \State $\sigma_s \gets q_s \big/ \big(\textstyle\prod_t q_t\big)^{1/n}$; \quad $X[\cdot,s] \gets X[\cdot,s]/\sigma_s$ \Comment{geometric-mean--centered size factor}
+\EndFor
+\State $\mathit{pseudo} \gets$ 1st percentile of $\{X[g,s] : X[g,s]>0\}$ \Comment{Step 2 --- log2 with paper pseudo-count}
+\State $Y \gets \log_2(X + \mathit{pseudo})$
+\State $\mathit{batch}_s \gets$ experiment index of $s$; \quad $\mathit{group}_s \gets \textsc{Control}$ \textbf{if} $s\in C$ \textbf{else} \textsc{Experiment} \Comment{Step 3 --- ComBat (sva, log scale)}
+\State $\mathit{mod} \gets$ design matrix $\sim \mathit{group}$ \Comment{preserve biology; species $\equiv$ batch, so omitted}
+\State $\mathit{ok} \gets$ genes with finite, positive within-batch variance in \emph{every} batch
+\State $Y_{\mathit{ok}} \gets \textsc{ComBat}(Y[\mathit{ok}], \mathit{batch}, \mathit{mod}, \text{par.prior})$ \Comment{parametric empirical-Bayes correction}
+\State $Y \gets Y_{\mathit{ok}} \cup Y[\,\neg\mathit{ok} \wedge (\text{present} \vee \text{force-keep})\,]$ \Comment{re-attach uncorrectable genes (rescue perturbed / forced)}
+\Statex
+\ForAll{edge $(A,B,s,d,c) \in E$} \Comment{pooled-Pearson variant of Alg.~\ref{alg:pkn-fdr}}
+    \If{$\ge 5$ samples have $Y[A],Y[B]$ both defined}
+        \State $(\rho,p) \gets \textsc{Pearson}(Y[A],Y[B])$ over all samples \Comment{one pooled test (no Fisher combine)}
+    \EndIf
+    \State emit $\textsc{DirectedSlots}(A,B,d)$ with $(c,\rho,p)$
+\EndFor
+\State $\mathit{keep} \gets \textsc{BenjaminiHochberg}(\{p\},\alpha)$; force-keep slots touching $P$ \Comment{same FDR $+$ rescue as Alg.~\ref{alg:pkn-fdr}}
+\For{each kept slot}
+    \State $\mathit{score}\gets|\rho|\cdot c$; \ \textbf{if} $s=2$ \textbf{then} $s\gets\operatorname{sign}(\rho)$; \ add $(a\to b, \mathrm{sign}{=}s, \mathit{score})$ to $E'$
+\EndFor
+\State \Return $(Y, E')$
+\end{algorithmic}
+\end{algorithm}

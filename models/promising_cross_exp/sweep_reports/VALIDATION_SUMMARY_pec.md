@@ -1,0 +1,97 @@
+# signfix pec validation — per (PKN, binmode) selected model
+
+90/90 models validated (headline cell). Headline = connected/folded/MPBN, ranked by Strict passes then Gene%.
+
+```
+                                pkn   binmode  zeta  Scorable  Lenient  Strict  Specific  Nil  Gene%
+combatseqlog2_pearson_perexp_FDR001        uq 0.080      12.0      6.0     6.0       4.0  2.0   89.0
+combatseqlog2_pearson_perexp_FDR001  uqcombat 0.045      11.0      6.0     6.0       1.0  5.0   62.0
+      rawlog2_pearson_perexp_FDR005       raw 0.015      13.0      6.0     6.0       2.0  4.0   62.0
+combatseqlog2_pearson_perexp_FDR005 combatseq 0.060      11.0      6.0     6.0       1.0  5.0   60.0
+    combatseq_pearson_perexp_FDR001  uqcombat 0.045      12.0      6.0     6.0       3.0  3.0   57.0
+combatseqlog2_pearson_perexp_FDR001 combatseq 0.060      12.0      6.0     6.0       3.0  3.0   57.0
+         raw_spearman_perexp_FDR005     uqlog 0.045      11.0      6.0     6.0       0.0  6.0   55.0
+     uqcombat_pearson_pooled_FDR001     uqlog 0.045      13.0      6.0     6.0       2.0  4.0   52.0
+   combatseq_spearman_perexp_FDR005     uqlog 0.045      13.0      5.0     5.0       3.0  2.0   76.0
+    combatseq_pearson_perexp_FDR005       raw 0.070      11.0      5.0     5.0       3.0  2.0   70.0
+          raw_pearson_perexp_FDR001        uq 0.035      12.0      6.0     5.0       2.0  3.0   68.0
+combatseqlog2_pearson_perexp_FDR005     uqlog 0.045      13.0      5.0     5.0       4.0  1.0   66.0
+        uqlog_pearson_pooled_FDR005       raw 0.070      12.0      5.0     5.0       3.0  2.0   63.0
+combatseqlog2_pearson_perexp_FDR001       raw 0.070      14.0      5.0     5.0       3.0  2.0   61.0
+      rawlog2_pearson_perexp_FDR001  uqcombat 0.045      12.0      5.0     5.0       4.0  1.0   60.0
+      rawlog2_pearson_perexp_FDR005     uqlog 0.045      12.0      5.0     5.0       3.0  2.0   58.0
+   combatseq_spearman_perexp_FDR005       raw 0.070      12.0      5.0     5.0       3.0  2.0   55.0
+          raw_pearson_perexp_FDR001     uqlog 0.020      11.0      5.0     5.0       2.0  3.0   55.0
+          raw_pearson_perexp_FDR001       raw 0.015      12.0      5.0     5.0       1.0  4.0   52.0
+      rawlog2_pearson_perexp_FDR005  uqcombat 0.045      13.0      5.0     5.0       3.0  2.0   52.0
+         raw_spearman_perexp_FDR005 combatseq 0.060      13.0      5.0     5.0       0.0  5.0   48.0
+     uqcombat_pearson_pooled_FDR001        uq 0.075      12.0      5.0     5.0       1.0  4.0   48.0
+          raw_pearson_perexp_FDR005        uq 0.035      13.0      5.0     5.0       1.0  4.0   45.0
+          raw_pearson_perexp_FDR005  uqcombat 0.045      14.0      5.0     5.0       1.0  4.0   43.0
+    combatseq_pearson_perexp_FDR001 combatseq 0.060      10.0      4.0     4.0       1.0  3.0   81.0
+         raw_spearman_perexp_FDR001 combatseq 0.060      11.0      5.0     4.0       2.0  2.0   81.0
+         raw_spearman_perexp_FDR005  uqcombat 0.045      11.0      4.0     4.0       1.0  3.0   70.0
+     uqcombat_pearson_perexp_FDR001  uqcombat 0.025      11.0      4.0     4.0       4.0  0.0   69.0
+         raw_spearman_perexp_FDR001       raw 0.015      13.0      4.0     4.0       3.0  1.0   63.0
+combatseqlog2_pearson_perexp_FDR005       raw 0.020      11.0      4.0     4.0       3.0  1.0   62.0
+   combatseq_spearman_perexp_FDR001        uq 0.080      13.0      4.0     4.0       3.0  1.0   61.0
+          raw_pearson_perexp_FDR001  uqcombat 0.025       9.0      4.0     4.0       1.0  3.0   59.0
+      rawlog2_pearson_perexp_FDR001        uq 0.035      12.0      4.0     4.0       2.0  2.0   59.0
+     uqcombat_pearson_pooled_FDR005        uq 0.075      12.0      4.0     4.0       2.0  2.0   57.0
+      rawlog2_pearson_perexp_FDR005        uq 0.035      10.0      4.0     4.0       0.0  4.0   54.0
+        uqlog_pearson_pooled_FDR001       raw 0.070      12.0      4.0     4.0       2.0  2.0   54.0
+    combatseq_pearson_perexp_FDR001     uqlog 0.045      13.0      4.0     4.0       4.0  0.0   52.0
+   combatseq_spearman_perexp_FDR005  uqcombat 0.045      11.0      4.0     4.0       2.0  2.0   52.0
+    combatseq_pearson_perexp_FDR005  uqcombat 0.045      12.0      4.0     4.0       1.0  3.0   50.0
+        uqlog_pearson_pooled_FDR001     uqlog 0.045      10.0      4.0     4.0       2.0  2.0   50.0
+      rawlog2_pearson_perexp_FDR001       raw 0.015      11.0      4.0     4.0       4.0  0.0   43.0
+    combatseq_pearson_perexp_FDR001       raw 0.070      13.0      3.0     3.0       2.0  1.0   69.0
+   combatseq_spearman_perexp_FDR001  uqcombat 0.025      12.0      4.0     3.0       2.0  1.0   63.0
+     uqcombat_pearson_perexp_FDR005 combatseq 0.060      12.0      3.0     3.0       3.0  0.0   62.0
+   combatseq_spearman_perexp_FDR001       raw 0.025      13.0      3.0     3.0       3.0  0.0   59.0
+         raw_spearman_perexp_FDR005       raw 0.015      11.0      3.0     3.0       2.0  1.0   57.0
+     uqcombat_pearson_pooled_FDR005       raw 0.070      11.0      3.0     3.0       3.0  0.0   57.0
+    combatseq_pearson_perexp_FDR005     uqlog 0.045      10.0      3.0     3.0       0.0  3.0   54.0
+          raw_pearson_perexp_FDR005       raw 0.015      11.0      3.0     3.0       3.0  0.0   54.0
+combatseqlog2_pearson_perexp_FDR005  uqcombat 0.045      12.0      3.0     3.0       1.0  2.0   52.0
+     uqcombat_pearson_pooled_FDR005     uqlog 0.045      11.0      3.0     3.0       1.0  2.0   52.0
+      rawlog2_pearson_perexp_FDR001     uqlog 0.045      11.0      3.0     3.0       3.0  0.0   50.0
+         raw_spearman_perexp_FDR001     uqlog 0.045      11.0      3.0     3.0       2.0  1.0   48.0
+      rawlog2_pearson_perexp_FDR001 combatseq 0.060      11.0      3.0     3.0       3.0  0.0   48.0
+     uqcombat_pearson_perexp_FDR005       raw 0.070      12.0      3.0     3.0       3.0  0.0   48.0
+        uqlog_pearson_pooled_FDR005  uqcombat 0.045      12.0      3.0     3.0       3.0  0.0   48.0
+          raw_pearson_perexp_FDR005 combatseq 0.060      11.0      3.0     3.0       1.0  2.0   46.0
+      rawlog2_pearson_perexp_FDR005 combatseq 0.060      14.0      3.0     3.0       0.0  3.0   46.0
+     uqcombat_pearson_perexp_FDR001        uq 0.035      11.0      3.0     3.0       2.0  1.0   46.0
+     uqcombat_pearson_perexp_FDR005  uqcombat 0.045      11.0      3.0     3.0       1.0  2.0   46.0
+    combatseq_pearson_perexp_FDR001        uq 0.080      13.0      3.0     3.0       2.0  1.0   45.0
+combatseqlog2_pearson_perexp_FDR001     uqlog 0.045      13.0      3.0     3.0       3.0  0.0   45.0
+     uqcombat_pearson_pooled_FDR005 combatseq 0.060      11.0      3.0     3.0       1.0  2.0   44.0
+     uqcombat_pearson_pooled_FDR001  uqcombat 0.045      12.0      3.0     3.0       3.0  0.0   39.0
+   combatseq_spearman_perexp_FDR001 combatseq 0.060      12.0      2.0     2.0       1.0  1.0   78.0
+     uqcombat_pearson_perexp_FDR001     uqlog 0.020      10.0      2.0     2.0       1.0  1.0   73.0
+    combatseq_pearson_perexp_FDR005        uq 0.075      11.0      2.0     2.0       2.0  0.0   70.0
+        uqlog_pearson_pooled_FDR005     uqlog 0.045       9.0      3.0     2.0       2.0  0.0   65.0
+   combatseq_spearman_perexp_FDR001     uqlog 0.020       9.0      2.0     2.0       2.0  0.0   62.0
+        uqlog_pearson_pooled_FDR001  uqcombat 0.045      10.0      2.0     2.0       2.0  0.0   60.0
+   combatseq_spearman_perexp_FDR005        uq 0.060      12.0      2.0     2.0       1.0  1.0   57.0
+     uqcombat_pearson_perexp_FDR005     uqlog 0.045      10.0      2.0     2.0       2.0  0.0   57.0
+     uqcombat_pearson_perexp_FDR005        uq 0.060      12.0      2.0     2.0       1.0  1.0   56.0
+combatseqlog2_pearson_perexp_FDR005        uq 0.060      10.0      3.0     2.0       1.0  1.0   54.0
+         raw_spearman_perexp_FDR001  uqcombat 0.045      13.0      2.0     2.0       1.0  1.0   52.0
+    combatseq_pearson_perexp_FDR005 combatseq 0.060      12.0      2.0     2.0       0.0  2.0   50.0
+   combatseq_spearman_perexp_FDR005 combatseq 0.060      12.0      2.0     2.0       2.0  0.0   50.0
+     uqcombat_pearson_perexp_FDR001       raw 0.025      12.0      2.0     2.0       2.0  0.0   50.0
+     uqcombat_pearson_pooled_FDR001       raw 0.070      11.0      2.0     2.0       1.0  1.0   50.0
+          raw_pearson_perexp_FDR005     uqlog 0.045      13.0      2.0     2.0       2.0  0.0   49.0
+        uqlog_pearson_pooled_FDR001        uq 0.025      12.0      2.0     2.0       1.0  1.0   46.0
+         raw_spearman_perexp_FDR005        uq 0.035      13.0      2.0     2.0       2.0  0.0   45.0
+         raw_spearman_perexp_FDR001        uq 0.035      12.0      2.0     2.0       2.0  0.0   44.0
+        uqlog_pearson_pooled_FDR001 combatseq 0.040      11.0      2.0     2.0       2.0  0.0   42.0
+        uqlog_pearson_pooled_FDR005 combatseq 0.050      11.0      2.0     2.0       0.0  2.0   40.0
+          raw_pearson_perexp_FDR001 combatseq 0.060      12.0      2.0     2.0       1.0  1.0   39.0
+     uqcombat_pearson_perexp_FDR001 combatseq 0.060       9.0      1.0     1.0       1.0  0.0   78.0
+     uqcombat_pearson_pooled_FDR005  uqcombat 0.045      12.0      1.0     1.0       1.0  0.0   58.0
+        uqlog_pearson_pooled_FDR005        uq 0.025      12.0      1.0     1.0       1.0  0.0   54.0
+     uqcombat_pearson_pooled_FDR001 combatseq 0.060      11.0      0.0     0.0       0.0  0.0   47.0
+```

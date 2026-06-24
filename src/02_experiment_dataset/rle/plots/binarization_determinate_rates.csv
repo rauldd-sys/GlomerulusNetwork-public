@@ -1,0 +1,13 @@
+dataset,experiment,zeta,perexp_determinate_%,pooled_determinate_%,delta_pp
+podocyte,PARCC,0.05,50.3,35.6,-14.7
+podocyte,LATS2,0.05,39.6,25.2,-14.5
+podocyte,RARRES1_OE,0.05,49.4,32.0,-17.4
+podocyte,GPR124,0.05,45.3,71.5,26.2
+podocyte,PARCC,0.25,71.8,50.1,-21.7
+podocyte,LATS2,0.25,64.4,48.8,-15.6
+podocyte,RARRES1_OE,0.25,71.1,59.3,-11.8
+podocyte,GPR124,0.25,67.5,86.3,18.8
+pec,PEC_EGFR_OE,0.05,42.7,38.5,-4.2
+pec,PEC_TGFB1_OE,0.05,31.1,28.6,-2.5
+pec,PEC_EGFR_OE,0.25,68.9,71.0,2.0
+pec,PEC_TGFB1_OE,0.25,59.0,60.6,1.6

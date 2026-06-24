@@ -1,0 +1,3 @@
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_combatseq_FDR005_bin0.02 /projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/ensemble/combatseq_0.02.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/POD_raw_uqpooledpearson_FDR005_bin0.02 /projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/ensemble/raw_uqpp_0.02.tsv
+/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/Podocyte_raw_FDR005 /projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/ensemble/raw_FDR005.tsv

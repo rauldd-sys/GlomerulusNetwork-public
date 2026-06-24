@@ -1,0 +1,34 @@
+{
+  "run_id": "20260428_104955",
+  "params": {
+    "string_score": 0.5,
+    "bin_threshold": 0.1,
+    "maxclause": 3,
+    "iscale": null,
+    "connected": false,
+    "seed": 123456,
+    "include_exps": [
+      "GPR124_OE",
+      "RARRES1_KD",
+      "RARRES1_OE"
+    ],
+    "deseq_exps": [],
+    "use_combat": false
+  },
+  "start_time": "2026-04-28T10:49:55.894133",
+  "outcome": "DEGENERATE",
+  "wall_time_seconds": 1264.1,
+  "network_stats": {
+    "has_solution": true,
+    "nodes": 2082,
+    "edges": 22128,
+    "positive_edges": 22122,
+    "negative_edges": 6,
+    "nontrivial_functions": 1509,
+    "is_degenerate": true
+  },
+  "error": null,
+  "combo_size": 3,
+  "phase": "allNORDic-3exps",
+  "end_time": "2026-04-28T11:11:00.263628"
+}

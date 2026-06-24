@@ -1,0 +1,25 @@
+{
+  "run_id": "20260524_164537",
+  "params": {
+    "exp_names": [
+      "GPR124_OE",
+      "RARRES1_OE",
+      "VASN_KD"
+    ],
+    "deseq_overrides": {},
+    "string_score": 0.55,
+    "bin_threshold": 0.25,
+    "maxclause": 3,
+    "seed": 123456,
+    "iscale": null,
+    "connected": false,
+    "binarize_mode": "per_exp"
+  },
+  "start_time": "2026-05-24T16:45:37.037387",
+  "outcome": "NO_SOLUTION",
+  "wall_time_seconds": 2878.4,
+  "network_stats": null,
+  "error": null,
+  "combo_size": 3,
+  "end_time": "2026-05-24T17:33:35.423992"
+}

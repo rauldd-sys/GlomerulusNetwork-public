@@ -1,0 +1,36 @@
+\begin{table}[ht]
+  \centering
+  \caption[Validation pass rate by expected-phenotype type]{%
+    Validation pass rate split by \emph{expected}-phenotype type, pooled over the
+    canonical selected models of each cell type (connected, constant-folded
+    networks; MaBoSS, $\text{sample\_count}=20{,}000$). One test is one
+    (model, experiment) pair; the rate is passes divided by the number of
+    scorable tests whose \emph{expected} phenotype is of that type. A \emph{nil}
+    phenotype expects all readouts \textsc{off} ($\langle\text{nil}\rangle$);
+    \emph{specific} expects at least one \textsc{on}. Lenient: the expected
+    phenotype is the dominant terminal state. Strict: additionally
+    $P(\text{dominant})\ge 0.48$. The two cell types behave oppositely: in PEC
+    nil phenotypes pass \emph{less} than specific ones, whereas in podocytes the
+    all-off attractor dominates and nil phenotypes pass far \emph{more}.}
+  \label{tab:nil-specific-passrate}
+  \begin{tabular}{llcccc}
+    \toprule
+    & & & & \multicolumn{2}{c}{Pass rate (\%)} \\
+    \cmidrule(lr){5-6}
+    Cell & Expected type & Models & Tests & Lenient & Strict \\
+    \midrule
+    \multirow{2}{*}{PEC} & nil (all-off) & \multirow{2}{*}{100/100} & 525 & 21.3 & 19.0 \\
+    & specific & & 645 & 33.6 & 32.2 \\
+    \midrule
+    \multirow{2}{*}{Podocyte} & nil (all-off) & \multirow{2}{*}{98/99} & 1160 & 54.7 & 51.8 \\
+    & specific & & 1111 & 22.4 & 18.0 \\
+    \bottomrule
+  \end{tabular}
+
+  \vspace{0.5em}
+  % Diagnostics (cell-level): nil share of expected phenotypes,
+  % fraction of trajectories with an all-off dominant terminal state,
+  % and fraction of strict passes that are nil.
+  % PEC: nil-share=0.449, all-off-dominant=0.188 (220/1170), nil-share-of-strict-passes=0.325
+  % POD: nil-share=0.511, all-off-dominant=0.446 (1012/2271), nil-share-of-strict-passes=0.750
+\end{table}

@@ -1,0 +1,28 @@
+{
+  "engine": "maboss",
+  "bnet": "/projects/mending/Raul/GlomerulusNetwork/src/04_validation/results/condor/PEC_combatseq_FDR005__maboss/folded.bnet",
+  "validation": "/projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC.tsv",
+  "n_genes": 268,
+  "n_experiments": 14,
+  "exp_pass": 3,
+  "exp_pass_strict": 1,
+  "exp_total": 9,
+  "exp_accuracy": 0.3333333333333333,
+  "exp_accuracy_strict": 0.1111111111111111,
+  "gene_correct": 15,
+  "gene_total": 25,
+  "gene_accuracy": 0.6,
+  "n_skipped": 5,
+  "sample_count": 1000,
+  "max_time": 50,
+  "seed": 123456,
+  "genes_not_in_network": [
+    "CLDN1",
+    "IL1B",
+    "MIF",
+    "MIR193A",
+    "NR3C2",
+    "TCF21",
+    "UCHL1"
+  ]
+}

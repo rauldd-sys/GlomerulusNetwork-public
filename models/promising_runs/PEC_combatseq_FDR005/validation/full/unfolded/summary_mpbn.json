@@ -1,0 +1,24 @@
+{
+  "engine": "mpbn",
+  "bnet": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_combatseq_FDR005/solution.bnet",
+  "validation": "/projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC_expanded.tsv",
+  "n_genes": 1485,
+  "n_experiments": 17,
+  "exp_pass": 1,
+  "exp_pass_strict": 1,
+  "exp_total": 14,
+  "exp_accuracy": 0.07142857142857142,
+  "exp_accuracy_strict": 0.07142857142857142,
+  "gene_correct": 18,
+  "gene_total": 39,
+  "gene_accuracy": 0.46153846153846156,
+  "n_skipped": 3,
+  "sample_count": 400,
+  "max_time": 50,
+  "seed": 123456,
+  "genes_not_in_network": [
+    "IL1B",
+    "MIR193A",
+    "TCF21"
+  ]
+}

@@ -1,0 +1,10 @@
+# PEC contrast set (9 experiments, scorable in all 3 networks; dedup=True)
+Exp  1 | CD44=OE -> {'COL4A1': 1}
+Exp  7 | CXCL12=OE -> {'CD44': 1, 'CXCR4': 1, 'MIF': 1}
+Exp  8 | RARA=OE -> {'NPHS2': 1, 'NPHS1': 1, 'SYNPO': 1}
+Exp  9 | ALB=OE -> {'CD44': 1, 'CLDN1': 1, 'LRP2': 1}
+Exp 10 | LRP2=KD -> {'CD44': 0, 'CLDN1': 0}
+Exp 12 | ITGB6=KD -> {'CD44': 0}
+Exp 13 | TGFB1=OE -> {'COL1A1': 1, 'COL4A1': 1, 'NID1': 1, 'LAMA1': 1, 'HSPG2': 1}
+Exp 14 | CD44=KD -> {'VIM': 0, 'ACTA2': 0}
+Exp 15 | WT1=OE -> {'NPHS1': 1}

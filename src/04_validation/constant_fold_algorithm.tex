@@ -1,0 +1,47 @@
+% Pseudocode figure for constant_fold.py (dynamics-preserving folding for MaBoSS).
+% Requires: \usepackage{algorithm} \usepackage{algpseudocode} \usepackage{amssymb}
+\begin{algorithm}[t]
+\caption{\textsc{FoldForMaBoSS} --- dynamics-preserving constant folding of a
+Boolean solution so it fits MaBoSS's $\leq 1024$-node limit.}
+\label{alg:constant-fold}
+\begin{algorithmic}[1]
+\Require Boolean network $B=(V,\{f_v\}_{v\in V})$, each $f_v$ a rule over $V$;
+         protected set $P\subseteq V$ (genes to be perturbed or read out).
+\Ensure  Reduced network $B'$ with dynamics identical to $B$ on its nodes,
+         retaining every $v\in P$ so it stays addressable in MaBoSS.
+\Statex
+\State $C \gets \{\, v \mapsto f_v \;:\; v \in \textsc{Constants}(B),\; v \notin P \,\}$
+       \Comment{seed: unprotected structural constants}
+\While{$C \neq \varnothing$} \Comment{propagate constants to a fixpoint}
+    \State $C' \gets \varnothing$
+    \ForAll{$(a, f_a) \in B$}
+        \If{$f_a$ \textbf{is not} constant \textbf{or} $a \in P$}
+            \Comment{also rewrite protected rules}
+            \State $f_a \gets \textsc{Simplify}\big(\textsc{Substitute}(f_a, C)\big)$
+                   \Comment{bake known constants into the rule}
+            \State $B[a] \gets f_a$
+            \If{$f_a$ \textbf{is} constant \textbf{and} $a \notin P$}
+                \State $C'[a] \gets f_a$ \Comment{newly exposed constant}
+            \EndIf
+        \EndIf
+    \EndFor
+    \State $C \gets C'$
+\EndWhile
+\Statex
+\State $\mathit{Kept} \gets \varnothing;\quad \mathit{Dropped} \gets \varnothing$
+       \Comment{partition after the fixpoint}
+\ForAll{$(a, f_a) \in B$}
+    \If{$f_a$ \textbf{is not} constant \textbf{or} $a \in P$}
+        \State $\mathit{Kept} \gets \mathit{Kept} \cup \{a\}$
+    \Else
+        \State $\mathit{Dropped}[a] \gets \textsc{value}(f_a)$
+    \EndIf
+\EndFor
+\Statex
+\State $B' \gets B$ restricted to $\mathit{Kept}$
+       \Comment{delete dropped constant nodes}
+\State \textbf{assert} every variable in every rule of $B'$ lies in $\mathit{Kept}$
+       \Comment{no dangling references}
+\State \Return $B'$
+\end{algorithmic}
+\end{algorithm}

@@ -1,0 +1,17 @@
+# 800-solution boxplot validation, 1 solution/job, 4GB, resumable, under duran_limit
+InitialDir = /projects/mending/Raul/GlomerulusNetwork/models/promising_cross_exp/solbox_condor
+executable = /workspaces/biocomp/duran/venvs/nordic/bin/python
+arguments  = /projects/mending/Raul/GlomerulusNetwork/src/04_validation/condor_solbox_worker.py $(label) $(idx)
+
+request_cpus   = 1
+request_memory = 4GB
+accounting_group = LongJob.Weekly
+concurrency_limits = duran_limit_mem:26, duran_limit_cpu:20
+
+max_materialize = 100
+
+output = /projects/mending/Raul/GlomerulusNetwork/models/promising_cross_exp/solbox_condor/_logs/job_$(Cluster)_$(Process).out
+error  = /projects/mending/Raul/GlomerulusNetwork/models/promising_cross_exp/solbox_condor/_logs/job_$(Cluster)_$(Process).err
+log    = /projects/mending/Raul/GlomerulusNetwork/models/promising_cross_exp/solbox_condor/_logs/condor.log
+
+queue label idx from /projects/mending/Raul/GlomerulusNetwork/models/promising_cross_exp/solbox_condor/manifest.txt

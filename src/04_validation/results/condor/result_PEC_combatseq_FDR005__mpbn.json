@@ -1,0 +1,40 @@
+{
+  "run_name": "PEC_combatseq_FDR005",
+  "engine": "mpbn",
+  "tag": "PEC_combatseq_FDR005__mpbn",
+  "bnet": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_combatseq_FDR005/solution_connected.bnet",
+  "validation_tsv": "/projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC.tsv",
+  "sample_count": 1000,
+  "max_time": 50,
+  "seed": 123456,
+  "outcome": "SUCCESS",
+  "summary": {
+    "engine": "mpbn",
+    "bnet": "/projects/mending/Raul/GlomerulusNetwork/models/promising_runs/PEC_combatseq_FDR005/solution_connected.bnet",
+    "validation": "/projects/mending/Raul/GlomerulusNetwork/data/pec_data/validation_data/Pert_genes_val_PEC.tsv",
+    "n_genes": 865,
+    "n_experiments": 14,
+    "exp_pass": 2,
+    "exp_pass_strict": 2,
+    "exp_total": 9,
+    "exp_accuracy": 0.2222222222222222,
+    "exp_accuracy_strict": 0.2222222222222222,
+    "gene_correct": 12,
+    "gene_total": 25,
+    "gene_accuracy": 0.48,
+    "n_skipped": 5,
+    "sample_count": 1000,
+    "max_time": 50,
+    "seed": 123456,
+    "genes_not_in_network": [
+      "CLDN1",
+      "IL1B",
+      "MIF",
+      "MIR193A",
+      "NR3C2",
+      "TCF21",
+      "UCHL1"
+    ]
+  },
+  "wall_seconds": 1699.4
+}

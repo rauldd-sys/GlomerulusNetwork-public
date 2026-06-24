@@ -1,0 +1,26 @@
+{
+  "run_id": "20260428_092047",
+  "params": {
+    "string_score": 0.5,
+    "bin_threshold": 0.2,
+    "maxclause": 3,
+    "iscale": null,
+    "connected": false,
+    "seed": 123456,
+    "include_exps": [
+      "GPR124_OE",
+      "LATS2_OE",
+      "RARRES1_KD"
+    ],
+    "deseq_exps": [],
+    "use_combat": false
+  },
+  "start_time": "2026-04-28T09:20:47.347951",
+  "outcome": "NO_SOLUTION",
+  "wall_time_seconds": 217.2,
+  "network_stats": null,
+  "error": null,
+  "combo_size": 3,
+  "phase": "allNORDic-3exps",
+  "end_time": "2026-04-28T09:24:24.531200"
+}

@@ -1,0 +1,11 @@
+*.tsv filter=lfs diff=lfs merge=lfs -text
+GlomerulusNetwork/models/podocyte/experiments.csv filter=lfs diff=lfs merge=lfs -text
+models/podocyte/experiments.csv filter=lfs diff=lfs merge=lfs -text
+models/podocyte/*.csv filter=lfs diff=lfs merge=lfs -text
+models/podocyte/*.tsv filter=lfs diff=lfs merge=lfs -text
+
+# Promising runs (full copies) — big binaries via LFS (png plots, INFLUENCES csv, SOLUTIONS zip)
+models/promising_runs/**/*.png filter=lfs diff=lfs merge=lfs -text
+models/promising_runs/**/*.csv filter=lfs diff=lfs merge=lfs -text
+models/promising_runs/**/*.zip filter=lfs diff=lfs merge=lfs -text
+models/promising_runs/**/*.asp filter=lfs diff=lfs merge=lfs -text

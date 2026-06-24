@@ -1,0 +1,56 @@
+# Local data folders
+/data/lincs/
+/data/PARCC/
+
+/models/podocyte/protein_action_v11.0.tsv
+/data/fsgs_meta-degs/FSGS meta-DEGs- miRNAs- TFs.cx
+/data/fsgs_meta-degs/FSGS meta-DEGs- miRNAs- TFs default node.csv
+/data/fsgs_meta-degs/meta-degs.cys
+/src/FSGS meta-DEGs- miRNAs- TFs.cx
+
+data/*.gctx.gz
+
+# Bytecode + caches
+__pycache__/
+*.pyc
+*.pyo
+
+# Run logs (stdout captures, not run-result JSONs)
+*.log
+src/01_prior_network/logs/
+# Transient condor job logs
+**/_logs/*.out
+**/_logs/*.err
+
+# R auto-generated
+Rplots.pdf
+
+# Knit/notebook outputs (regeneratable from .rmd/.ipynb)
+src/**/*.html
+
+# Editor / OS cruft
+.DS_Store
+*.swp
+
+# Ignore large data files to avoid GitHub 100MB limit
+data/shared/lincs/*.gctx
+data/shared/lincs/*.txt
+data/shared/fsgs_meta-degs/*.cys
+data/shared/fsgs_meta-degs/FSGS*
+archive/_archive_data_old_layout/geo_downloads/protein_action_v11.0.tsv
+data/podocyte_data/geo_downloads/protein_action_v11.0.tsv
+archive/_archive_data_old_layout/geo_downloads/GSE280773/featureCounts_deseq2.txt
+data/podocyte_data/geo_downloads/GSE280773/featureCounts_deseq2.txt
+protein_action_v11.0.tsv
+
+# Ignore ALL archive/_archive folders anywhere (kept on disk, out of git)
+archive/
+_archive/
+
+# Large / regeneratable count matrices (regeneratable via uq_combat_normalize.R).
+# LFS-track on demand if needed.
+data/podocyte_data/uq_combat_counts/
+data/podocyte_data/uq_combat_counts_split/
+data/pec_data/uq_combat_counts/
+data/pec_data/uq_combat_counts_split/
+data/pec_data/combatseq_counts_STALE_oldrat/

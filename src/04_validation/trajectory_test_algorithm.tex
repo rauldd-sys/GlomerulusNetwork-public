@@ -1,0 +1,26 @@
+% Pseudocode figure for test_mutation() in validate_bnet.py
+% Requires: \usepackage{algorithm} \usepackage{algpseudocode} \usepackage{amssymb}
+\begin{algorithm}[t]
+\caption{\textsc{ValidatePerturbation} --- joint-phenotype trajectory test of one
+perturbation experiment against a Boolean network.}
+\label{alg:trajectory-test}
+\begin{algorithmic}[1]
+\Require Boolean network $B=\{f_g\}$; perturbation $M=\{g\mapsto 0/1\}$ (held fixed);
+         expected readouts $O=\{g\mapsto 0/1\}$ (\textsc{nan} already removed);
+         engine $\in\{\textsc{mpbn},\textsc{maboss}\}$; simulation params; seed.
+\Ensure  Lenient / strict pass verdict and the model's predicted phenotype.
+\Statex
+\If{any $g\in M$ has $g\notin B$} \State \Return \textsc{skip} \Comment{perturbation not addressable} \EndIf
+\State $O \gets \{g\mapsto v \in O : g\in B\}$; \quad \textbf{if} $O=\varnothing$ \textbf{then return} \textsc{skip}
+\State $s_0 \gets$ free (all-\textsc{nan}) state over the nodes of $B$
+\For{$g\in M$} \State $s_0[g] \gets M[g]$ \Comment{clamp the perturbation} \EndFor
+\State $\Pi \gets \textsc{Simulate}\big(B, s_0, \text{mutation}{=}M\ \text{permanent}, \text{outputs}{=}\operatorname{dom}O, \text{engine}, \text{params}, \text{seed}\big)$
+\Statex \hskip\algorithmicindent {\footnotesize $\Pi$: terminal phenotype-probability table over readout joint-states; \textsc{maboss} runs on the folded $\le 1024$-node network (Alg.~\ref{alg:constant-fold}).}
+\State $\mathit{exp} \gets$ ``$\{g{=}1 : g\in O,\ O[g]{=}1\}$''\ ($\langle\mathrm{nil}\rangle$ if all OFF) \Comment{expected joint phenotype}
+\State $\mathit{dom} \gets \operatorname*{arg\,max}_{c} \Pi[c]$; \quad $p_{\mathit{dom}} \gets \Pi[\mathit{dom}]$ \Comment{the model's predicted outcome}
+\State $\mathit{lenient} \gets (\mathit{dom} = \mathit{exp})$ \Comment{expected phenotype is the most probable terminal state}
+\State $\mathit{strict} \gets \mathit{lenient} \wedge (p_{\mathit{dom}} \ge 0.5 - \varepsilon)$ \Comment{\dots\ and wins a (near-)majority, $\varepsilon=0.02$}
+\For{$g\in O$} \State $p_{\mathrm{on}}[g] \gets \sum_{c:\,(g{=}1)\in c}\Pi[c]$ \Comment{per-gene diagnostic} \EndFor
+\State \Return $(\mathit{lenient}, \mathit{strict}, \mathit{dom}, p_{\mathit{dom}}, \mathit{exp}, p_{\mathrm{on}})$
+\end{algorithmic}
+\end{algorithm}

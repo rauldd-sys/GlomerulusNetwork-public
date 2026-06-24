@@ -1,0 +1,45 @@
+{
+    "file_folder": "/projects/mending/Raul/Sweep_Podocyte/pod_combatseq_FDR005_binprobe/GPR124_OE+LATS2_OE+RARRES1_OE+VASN_KD_STRING0.5_bin0.02_maxcl3_seed123456/",
+    "taxon_id": 9606,
+    "path_to_genes": null,
+    "disgenet_args": {
+        "credentials": "/projects/mending/Raul/GlomerulusNetwork/credentials/credentials_DISGENET.txt",
+        "disease_cids": [
+            "C0017668"
+        ]
+    },
+    "string_args": {
+        "credentials": "/projects/mending/Raul/GlomerulusNetwork/credentials/credentials_STRING.txt",
+        "score": 0.5
+    },
+    "lincs_args": {
+        "path_to_lincs": "/projects/mending/Raul/GlomerulusNetwork/data/shared/lincs/",
+        "credentials": "/projects/mending/Raul/GlomerulusNetwork/credentials/credentials_LINCS.txt",
+        "cell_lines": [
+            "Pod4",
+            "Pod2",
+            "Pod3",
+            "Pod1"
+        ],
+        "path_to_genes": null,
+        "network_fname": null,
+        "thres_iscale": null
+    },
+    "edge_args": {
+        "tau": 0,
+        "filter": true,
+        "connected": true
+    },
+    "sig_args": {
+        "bin_thres": 0.02
+    },
+    "bonesis_args": {
+        "limit": 100,
+        "exact": false,
+        "max_maxclause": 3
+    },
+    "weights": null,
+    "seed": 123456,
+    "network_fname": "/projects/mending/Raul/Sweep_Podocyte/pod_combatseq_FDR005_binprobe/GPR124_OE+LATS2_OE+RARRES1_OE+VASN_KD_STRING0.5_bin0.02_maxcl3_seed123456/filtered_network_combatseq_perexp_FDR005.tsv",
+    "njobs": 1
+}
